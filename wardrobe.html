@@ -1,0 +1,83 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleSync — Your little style diary</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--pink:#f4dce5;--rose:#e9b9ca;--sage:#dfe8d8;--lav:#e9e1f4;--butter:#f8edc9;--cream:#fffaf5;--ink:#51434a;--muted:#99868e;--white:#fff;--shadow:0 12px 35px #9d71851c}
+*{box-sizing:border-box}body{margin:0;background:#fffaf7;color:var(--ink);font-family:'DM Sans',sans-serif}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#fffaf7eF;position:sticky;top:0;z-index:5;border-bottom:1px solid #f2e7e9;backdrop-filter:blur(12px)}
+.logo{font:600 28px 'Playfair Display';letter-spacing:-.7px}.logo span{color:#cf8da8}.tag{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-left:10px}
+nav{display:flex;gap:8px}nav button,.pill{border:0;background:transparent;padding:11px 15px;border-radius:30px;color:#806d75;cursor:pointer;font:600 13px 'DM Sans'}nav button.active,nav button:hover{background:var(--pink);color:#684c59}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--lav);display:grid;place-items:center;font-size:18px}
+main{max-width:1250px;margin:auto;padding:35px 5% 70px}.hero{background:linear-gradient(115deg,#f8e6eb,#f1eafa 60%,#e8eee2);border-radius:28px;padding:42px 46px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;min-height:230px;box-shadow:var(--shadow)}
+.hero h1{font:600 clamp(32px,4vw,48px) 'Playfair Display';line-height:1.1;margin:0 0 12px}.hero h1 em{color:#bd819b}.hero p{color:#806d75;max-width:440px;line-height:1.7;font-size:14px}.hero-art{font-size:100px;transform:rotate(-9deg);filter:drop-shadow(0 12px 10px #9b758333);margin-right:5%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;background:#765b68;color:white;border-radius:25px;padding:12px 19px;font:600 13px 'DM Sans';cursor:pointer;box-shadow:0 5px 14px #765b6826}.btn.secondary{background:#fff;color:#765b68}.btn:hover{transform:translateY(-2px)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:36px 0 17px}.section-head h2{font:600 27px 'Playfair Display';margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.stat{background:white;border:1px solid #f2e8e9;border-radius:18px;padding:17px 20px;box-shadow:var(--shadow)}.stat b{font:600 25px 'Playfair Display';display:block}.stat small{color:var(--muted)}
+.masonry{columns:4 210px;column-gap:16px}.tile{break-inside:avoid;background:white;border-radius:19px;overflow:hidden;margin:0 0 16px;box-shadow:var(--shadow);border:1px solid #f3e9eb;position:relative}.tile img{width:100%;display:block;object-fit:cover;max-height:290px}.tile .info{padding:12px 14px}.tile h3{font:600 15px 'Playfair Display';margin:0 0 5px}.tile p{font-size:11px;color:var(--muted);margin:0}.heart{position:absolute;right:10px;top:10px;background:#fffdf3eF;border:0;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:17px}
+.panel{background:white;border:1px solid #f1e6e9;border-radius:22px;padding:22px;box-shadow:var(--shadow)}.hidden{display:none!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select{padding:12px 14px;border:1px solid #eadde2;border-radius:12px;background:#fffdfc;color:var(--ink);font:14px 'DM Sans';outline:none}.field input:focus,.field select:focus{border-color:#d49bb2}
+.clothes{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}.clothes .tile img{height:155px;object-fit:cover}.empty{padding:35px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #e8cbd7;border-radius:18px}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:20px}.preview{min-height:330px;border-radius:22px;background:linear-gradient(140deg,#f8e9ee,#f1edf8,#e9f0e5);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}.preview .emoji{font-size:65px}.preview h3{font:italic 24px 'Playfair Display';margin:10px 0}.preview p{font-size:12px;color:var(--muted)}
+footer{text-align:center;padding:25px;color:#ad9ba2;font-size:12px}
+@media(max-width:760px){header{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 5%;gap:8px}nav{order:3;width:100%;overflow:auto}nav button{white-space:nowrap;padding:9px 12px}.hero{padding:30px 25px}.hero-art{font-size:65px}.stats{grid-template-columns:1fr}.grid2,.builder{grid-template-columns:1fr}.tag{display:none}}
+</style></head>
+<body>
+<header><div><span class="logo">style<span>sync</span> ♡</span><span class="tag">your little style diary</span></div>
+<nav id="nav"><button class="active" data-page="home">Home</button><button data-page="closet">My closet</button><button data-page="builder">Outfit maker</button><button data-page="inspo">Inspiration</button><button data-page="calendar">Calendar</button></nav><div class="avatar">🌷</div></header>
+<main>
+<section id="home" class="page">
+<div class="hero"><div><div class="tag">a little outfit magic ✦</div><h1>Dress like <em>you</em> mean it.</h1><p>Your wardrobe, your moodboard, your rules. Collect your pieces, dream up outfits and make getting dressed the best part of your day.</p><div class="actions"><button class="btn" onclick="showPage('builder')">Create an outfit ✨</button><button class="btn secondary" onclick="showPage('closet')">Explore my closet</button></div></div><div class="hero-art">🎀</div></div>
+<div class="stats"><div class="stat"><b id="itemCount">0</b><small>pieces in your closet</small></div><div class="stat"><b id="favCount">0</b><small>saved favourites</small></div><div class="stat"><b id="lookCount">0</b><small>looks created</small></div></div>
+<div class="section-head"><div><h2>Your style moodboard</h2><p>A little inspiration for your next look.</p></div><button class="pill" onclick="showPage('inspo')">See all →</button></div>
+<div class="masonry" id="homeInspo"></div>
+</section>
+<section id="closet" class="page hidden">
+<div class="section-head"><div><h2>My little closet 🧺</h2><p>Keep all your favourite pieces in one pretty place.</p></div></div>
+<div class="panel" style="margin-bottom:20px"><h3 style="font:600 20px 'Playfair Display';margin-top:0">Add a new piece</h3><div class="grid2"><div class="field"><label>Clothing name</label><input id="clothName" placeholder="e.g. Blush cardigan"></div><div class="field"><label>Category</label><select id="clothCat"><option>Top</option><option>Bottom</option><option>Dress</option><option>Shoes</option><option>Accessories</option></select></div><div class="field"><label>Colour / vibe</label><input id="clothColor" placeholder="e.g. pastel pink"></div><div class="field"><label>Photo</label><input id="clothFile" type="file" accept="image/*"></div></div><button class="btn" onclick="addClothing()">Add to closet +</button></div>
+<div class="section-head"><div><h2>Your pieces</h2><p id="closetHint">Your digital wardrobe starts here.</p></div></div><div id="closetItems" class="clothes"></div>
+</section>
+<section id="builder" class="page hidden">
+<div class="section-head"><div><h2>Outfit maker ✨</h2><p>Mix, match and make a look that feels like you.</p></div></div>
+<div class="builder"><div class="panel"><div class="field"><label>What's the occasion?</label><select id="occasion"><option>Everyday cute</option><option>College day</option><option>Coffee date</option><option>Party night</option><option>Soft traditional</option></select></div>
+<div class="field"><label>Choose a top</label><select id="pickTop"><option value="">Choose from closet</option></select></div><div class="field"><label>Choose a bottom</label><select id="pickBottom"><option value="">Choose from closet</option></select></div><div class="field"><label>Choose shoes / accessory</label><select id="pickExtra"><option value="">Choose from closet</option></select></div><button class="btn" onclick="saveLook()">Save this look ♡</button></div>
+<div class="preview"><div class="emoji">👚　👖　👟</div><h3 id="lookTitle">Your next favourite outfit</h3><p id="lookDesc">Choose pieces from your closet to build your look.</p><div id="lookTags"></div></div></div>
+</section>
+<section id="inspo" class="page hidden"><div class="section-head"><div><h2>Inspiration board 🌸</h2><p>Pretty outfit moods to get your creativity flowing.</p></div></div><div class="masonry" id="allInspo"></div></section>
+<section id="calendar" class="page hidden"><div class="section-head"><div><h2>Outfit calendar 📅</h2><p>Plan a look for a day and never have a “nothing to wear” moment.</p></div></div><div class="panel"><div class="grid2"><div class="field"><label>Date</label><input type="date" id="planDate"></div><div class="field"><label>Outfit / plan</label><input id="planText" placeholder="e.g. Cream shirt + blue jeans"></div></div><button class="btn" onclick="addPlan()">Add to calendar +</button></div><div id="plans" style="margin-top:18px;display:grid;gap:10px"></div></section>
+</main><footer>made with ♡ and a little bit of outfit magic · stylesync</footer>
+<script>
+const inspo=[
+['Pastel daydream','Soft colours, softer mornings','https://images.unsplash.com/photo-1483985988355-763728e1935b?w=650'],
+['Coffee date mood','A little pretty, a little effortless','https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=650'],
+['Weekend in bloom','Your feel-good fit inspiration','https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=650'],
+['Main character energy','Wear what makes you feel amazing','https://images.unsplash.com/photo-153910‌9136881-3be0616acf4b?w=650'],
+['Everyday classic','Simple pieces, endless combinations','https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=650'],
+['Pretty in pink','A little colour never hurt','https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=650']
+];
+let clothes=JSON.parse(localStorage.getItem('ss_clothes')||'[]'),favs=JSON.parse(localStorage.getItem('ss_favs')||'[]'),looks=JSON.parse(localStorage.getItem('ss_looks')||'[]'),plans=JSON.parse(localStorage.getItem('ss_plans')||'[]');
+function save(){localStorage.setItem('ss_clothes',JSON.stringify(clothes));localStorage.setItem('ss_favs',JSON.stringify(favs));localStorage.setItem('ss_looks',JSON.stringify(looks));localStorage.setItem('ss_plans',JSON.stringify(plans));}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='builder')fillBuilder();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function renderInspo(){let cards=inspo.map((x,i)=>`<article class="tile"><img loading="lazy" src="${x[2]}" alt="${x[0]}"><button class="heart" onclick="toggleFav(${i})">${favs.includes(i)?'♥':'♡'}</button><div class="info"><h3>${x[0]}</h3><p>${x[1]}</p></div></article>`).join('');document.getElementById('homeInspo').innerHTML=cards;document.getElementById('allInspo').innerHTML=cards;}
+function toggleFav(i){favs=favs.includes(i)?favs.filter(x=>x!==i):[...favs,i];save();renderInspo();stats();}
+function addClothing(){let name=document.getElementById('clothName').value.trim(),cat=document.getElementById('clothCat').value,color=document.getElementById('clothColor').value.trim()||'Your new favourite';let file=document.getElementById('clothFile').files[0];if(!name){alert('Add a name for your clothing piece first ♡');return;}let add=src=>{clothes.push({id:Date.now(),name,cat,color,src});save();renderCloset();fillBuilder();stats();document.getElementById('clothName').value='';document.getElementById('clothColor').value='';document.getElementById('clothFile').value='';};if(file){let r=new FileReader();r.onload=e=>add(e.target.result);r.readAsDataURL(file);}else add('');}
+function renderCloset(){let el=document.getElementById('closetItems');document.getElementById('closetHint').textContent=clothes.length?`${clothes.length} lovely pieces and counting.`:'Your digital wardrobe starts here.';el.innerHTML=clothes.length?clothes.map(c=>`<article class="tile">${c.src?`<img src="${c.src}" alt="${c.name}">`:`<div style="height:155px;background:linear-gradient(135deg,#f6dce5,#e9e1f4,#dfe8d8);display:grid;place-items:center;font-size:48px">🧥</div>`}<div class="info"><h3>${esc(c.name)}</h3><p>${esc(c.cat)} · ${esc(c.color)}</p><button class="pill" onclick="removeClothing(${c.id})">Remove</button></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">Your closet is waiting for its first outfit ♡<br><br>Add a clothing piece above to get started.</div>';}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function removeClothing(id){clothes=clothes.filter(c=>c.id!==id);save();renderCloset();fillBuilder();stats();}
+function fillBuilder(){[['pickTop','Top'],['pickBottom','Bottom'],['pickExtra',null]].forEach(([id,cat])=>{let s=document.getElementById(id),items=clothes.filter(c=>!cat||c.cat===cat);s.innerHTML='<option value="">Choose from closet</option>'+items.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');});}
+['pickTop','pickBottom','pickExtra','occasion'].forEach(id=>document.getElementById(id).addEventListener('change',updateLook));
+function updateLook(){let ids=['pickTop','pickBottom','pickExtra'].map(id=>document.getElementById(id).value).filter(Boolean),picked=ids.map(id=>clothes.find(c=>c.id==id)).filter(Boolean);document.getElementById('lookTitle').textContent=document.getElementById('occasion').value+' look';document.getElementById('lookDesc').textContent=picked.length?picked.map(c=>c.name).join(' + '):'Choose pieces from your closet to build your look.';document.getElementById('lookTags').innerHTML=picked.map(c=>`<span class="pill">${esc(c.color)}</span>`).join(' ');}
+function saveLook(){let ids=['pickTop','pickBottom','pickExtra'].map(id=>document.getElementById(id).value).filter(Boolean);if(!ids.length){alert('Choose at least one piece to save your look ♡');return;}looks.push({name:document.getElementById('occasion').value,items:ids.map(id=>clothes.find(c=>c.id==id)?.name).filter(Boolean)});save();stats();alert('Your outfit has been saved! ♡');}
+function addPlan(){let date=document.getElementById('planDate').value,txt=document.getElementById('planText').value.trim();if(!date||!txt){alert('Choose a date and add your outfit idea ♡');return;}plans.push({date,txt});plans.sort((a,b)=>a.date.localeCompare(b.date));save();renderPlans();document.getElementById('planText').value='';}
+function renderPlans(){document.getElementById('plans').innerHTML=plans.length?plans.map((p,i)=>`<div class="panel" style="display:flex;justify-content:space-between;align-items:center"><div><b>${new Date(p.date+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</b><div style="font-size:13px;color:#99868e;margin-top:5px">${esc(p.txt)}</div></div><button class="pill" onclick="plans.splice(${i},1);save();renderPlans()">Remove</button></div>`).join(''):'<div class="empty">No outfits planned yet. Make a little plan ♡</div>';}
+function stats(){document.getElementById('itemCount').textContent=clothes.length;document.getElementById('favCount').textContent=favs.length;document.getElementById('lookCount').textContent=looks.length;}
+renderInspo();renderCloset();renderPlans();stats();fillBuilder();document.getElementById('planDate').value=new Date().toISOString().slice(0,10);
+</script></body></html>'''
+path = Path("/mnt/data/StyleSync_Pastel_Wardrobe.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created: {path} ({path.stat().st_size:,} bytes)")
