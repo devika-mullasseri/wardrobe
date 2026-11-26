@@ -55,7 +55,7 @@ const inspo=[
 ['Pastel daydream','Soft colours, softer mornings','https://images.unsplash.com/photo-1483985988355-763728e1935b?w=650'],
 ['Coffee date mood','A little pretty, a little effortless','https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=650'],
 ['Weekend in bloom','Your feel-good fit inspiration','https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=650'],
-['Main character energy','Wear what makes you feel amazing','https://images.unsplash.com/photo-153910‌9136881-3be0616acf4b?w=650'],
+['Main character energy','Wear what makes you feel amazing','https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=650'],
 ['Everyday classic','Simple pieces, endless combinations','https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=650'],
 ['Pretty in pink','A little colour never hurt','https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=650']
 ];
@@ -63,7 +63,7 @@ let clothes=JSON.parse(localStorage.getItem('ss_clothes')||'[]'),favs=JSON.parse
 function save(){localStorage.setItem('ss_clothes',JSON.stringify(clothes));localStorage.setItem('ss_favs',JSON.stringify(favs));localStorage.setItem('ss_looks',JSON.stringify(looks));localStorage.setItem('ss_plans',JSON.stringify(plans));}
 function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='builder')fillBuilder();window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-function renderInspo(){let cards=inspo.map((x,i)=>`<article class="tile"><img loading="lazy" src="${x[2]}" alt="${x[0]}"><button class="heart" onclick="toggleFav(${i})">${favs.includes(i)?'♥':'♡'}</button><div class="info"><h3>${x[0]}</h3><p>${x[1]}</p></div></article>`).join('');document.getElementById('homeInspo').innerHTML=cards;document.getElementById('allInspo').innerHTML=cards;}
+function renderInspo(){let cards=inspo.map((x,i)=>`<article class="tile"><img loading="lazy" src="${x[2]}" alt="${x[0]}"><button class="heart" onclick="toggleFav(${i})">${favs.includes(i)?'♥️':'♡'}</button><div class="info"><h3>${x[0]}</h3><p>${x[1]}</p></div></article>`).join('');document.getElementById('homeInspo').innerHTML=cards;document.getElementById('allInspo').innerHTML=cards;}
 function toggleFav(i){favs=favs.includes(i)?favs.filter(x=>x!==i):[...favs,i];save();renderInspo();stats();}
 function addClothing(){let name=document.getElementById('clothName').value.trim(),cat=document.getElementById('clothCat').value,color=document.getElementById('clothColor').value.trim()||'Your new favourite';let file=document.getElementById('clothFile').files[0];if(!name){alert('Add a name for your clothing piece first ♡');return;}let add=src=>{clothes.push({id:Date.now(),name,cat,color,src});save();renderCloset();fillBuilder();stats();document.getElementById('clothName').value='';document.getElementById('clothColor').value='';document.getElementById('clothFile').value='';};if(file){let r=new FileReader();r.onload=e=>add(e.target.result);r.readAsDataURL(file);}else add('');}
 function renderCloset(){let el=document.getElementById('closetItems');document.getElementById('closetHint').textContent=clothes.length?`${clothes.length} lovely pieces and counting.`:'Your digital wardrobe starts here.';el.innerHTML=clothes.length?clothes.map(c=>`<article class="tile">${c.src?`<img src="${c.src}" alt="${c.name}">`:`<div style="height:155px;background:linear-gradient(135deg,#f6dce5,#e9e1f4,#dfe8d8);display:grid;place-items:center;font-size:48px">🧥</div>`}<div class="info"><h3>${esc(c.name)}</h3><p>${esc(c.cat)} · ${esc(c.color)}</p><button class="pill" onclick="removeClothing(${c.id})">Remove</button></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">Your closet is waiting for its first outfit ♡<br><br>Add a clothing piece above to get started.</div>';}
@@ -78,6 +78,7 @@ function renderPlans(){document.getElementById('plans').innerHTML=plans.length?p
 function stats(){document.getElementById('itemCount').textContent=clothes.length;document.getElementById('favCount').textContent=favs.length;document.getElementById('lookCount').textContent=looks.length;}
 renderInspo();renderCloset();renderPlans();stats();fillBuilder();document.getElementById('planDate').value=new Date().toISOString().slice(0,10);
 </script></body></html>'''
-path = Path("/mnt/data/StyleSync_Pastel_Wardrobe.html")
+
+path = Path("/mnt/data/index.html")
 path.write_text(html, encoding="utf-8")
-print(f"Created: {path} ({path.stat().st_size:,} bytes)")
+print(f"Created the cleaned website file: {path.name} ({path.stat().st_size:,} bytes)")
